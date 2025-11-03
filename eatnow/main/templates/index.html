@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EatNow — доставка еды</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <header>
+    <h1>EatNow</h1>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#" id="cart-button">🛒 Корзина (<span id="cart-count">0</span>)</a>
+      <a href="#">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Закажи вкусную еду прямо сейчас!</h2>
+  </main>
+
+  <!-- Меню -->
+<section id="menu" class="menu-page">
+  <h2>Наше меню</h2>
+
+  <div class="menu-grid">
+  {% for dish in dishes %}
+    <div class="menu-item">
+      <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
+      <h3>{{ dish.name }}</h3>
+      <p class="price">{{ dish.price }} ₽</p>
+      <button onclick="addToCart('{{ dish.name }}', {{ dish.price }})">
+        Добавить в корзину
+      </button>
+    </div>
+  {% endfor %}
+</div>
+</section>
+  <footer>
+    <p>© 2025 EatNow</p>
+  </footer>
+</body>
+</html>
